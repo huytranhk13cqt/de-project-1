@@ -1,0 +1,13 @@
+# dbt chạy trên HOST → Postgres ở localhost:5432. (Chạy: dbt run --profiles-dir .)
+ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: deuser
+      password: depass
+      dbname: dwh
+      schema: analytics      # dbt build vào schema analytics_staging / analytics_marts
+      threads: 4

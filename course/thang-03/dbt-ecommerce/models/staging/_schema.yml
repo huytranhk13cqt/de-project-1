@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: stg_orders
+    description: "Đơn hàng đã chuẩn hóa"
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+  - name: stg_order_items
+    description: "Dòng hàng + doanh thu"
+    columns:
+      - name: order_item_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:               # toàn vẹn tham chiếu order_id -> stg_orders
+              to: ref('stg_orders')
+              field: order_id
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [not_null, unique]

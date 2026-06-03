@@ -1,0 +1,4 @@
+# Provider để dùng SparkSubmitOperator (chạy được trên Airflow 3.x; yêu cầu tối thiểu Airflow 2.11)
+apache-airflow-providers-apache-spark==6.0.2
+# Provider cho các SQL check operator (data quality trong DAG)
+apache-airflow-providers-common-sql>=1.20

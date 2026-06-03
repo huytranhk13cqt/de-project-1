@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dữ liệu sinh ra (tái tạo bằng generate_data.py / generate_big_data.py)
+thang-01/datasets/output/
+thang-02/datasets/output/
+
+# Bí mật môi trường
+thang-01/docker/.env
+thang-02/docker/.env
+
+# Astro (Airflow) local
+thang-02/airflow-astro/.astro/
+thang-02/airflow-astro/.env
+*.log
+
+# Tháng 3
+thang-03/datasets/output/
+thang-03/docker/.env
+thang-03/docker/docker-compose.override.yml
+thang-03/docker/checkpoints/
+thang-03/dbt-ecommerce/.venv/
+thang-03/dbt-ecommerce/target/
+thang-03/dbt-ecommerce/logs/
+thang-03/dbt-ecommerce/dbt_packages/
+.venv-dbt/
+
+# OS
+.DS_Store

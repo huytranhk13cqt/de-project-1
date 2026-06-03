@@ -1,0 +1,16 @@
+# Môi trường Python cho Tháng 1.
+# Cài: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+#
+# Lưu ý: generate_data.py KHÔNG cần các gói này (chỉ dùng thư viện chuẩn).
+# Các gói dưới đây phục vụ Tuần 2 (pandas), Tuần 3-4 (nạp dữ liệu vào Postgres),
+# và Dự án 1 (đọc/ghi MinIO qua S3 API).
+
+pandas==2.2.2            # thao tác bảng dữ liệu (Tuần 2)
+pyarrow==16.1.0          # đọc/ghi Parquet (bắt buộc cho df.to_parquet — Tuần 2 trở đi)
+SQLAlchemy==2.0.30       # kết nối DB theo kiểu Pythonic (Tuần 3-4)
+psycopg2-binary==2.9.9   # driver Postgres
+python-dotenv==1.0.1     # đọc biến môi trường từ file .env
+boto3==1.34.122          # client tương thích S3 để nói chuyện với MinIO (Dự án 1)
+requests==2.32.3         # gọi HTTP/API (Tuần 2)
+jupyterlab==4.2.1        # notebook để thử nghiệm tương tác (tùy chọn)
+tabulate==0.9.0          # in bảng đẹp trong terminal

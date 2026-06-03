@@ -1,0 +1,25 @@
+# Connections/Variables/Pools cho môi trường LOCAL (Astro tự nạp khi `astro dev start`,
+# hoặc nạp tay: `astro dev object import`). File này là plain text — CHỈ dùng local,
+# KHÔNG commit secret thật.
+airflow:
+  connections:
+    # Kết nối tới cụm Spark standalone (qua network de_shared)
+    - conn_id: spark_default
+      conn_type: spark
+      conn_host: spark://spark-master
+      conn_port: 7077
+      conn_schema:
+      conn_login:
+      conn_password:
+      conn_extra: '{"deploy-mode": "client", "spark-binary": "spark-submit"}'
+    # Kết nối tới warehouse Postgres (cho các SQL data-quality check)
+    - conn_id: postgres_dwh
+      conn_type: postgres
+      conn_host: postgres
+      conn_port: 5432
+      conn_schema: dwh
+      conn_login: deuser
+      conn_password: depass
+      conn_extra:
+  pools: []
+  variables: []

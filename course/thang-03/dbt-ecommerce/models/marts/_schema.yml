@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: revenue_by_month_category
+    description: "Doanh thu completed theo tháng × ngành hàng (gold)"
+    columns:
+      - name: order_month
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: revenue
+        tests: [not_null]

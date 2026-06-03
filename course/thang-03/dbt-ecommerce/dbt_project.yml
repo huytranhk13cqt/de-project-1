@@ -1,0 +1,17 @@
+name: 'ecommerce'
+version: '1.0.0'
+profile: 'ecommerce'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  ecommerce:
+    staging:
+      +materialized: view       # staging = view (nhẹ, không nhân bản dữ liệu)
+      +schema: staging
+    marts:
+      +materialized: table      # marts = table (đọc nhanh cho phân tích/BI)
+      +schema: marts

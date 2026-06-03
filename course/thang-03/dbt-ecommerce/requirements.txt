@@ -1,0 +1,6 @@
+# ⚠️ PHẢI pin bản 1.x "classic". Nếu chạy `pip install dbt-postgres` KHÔNG pin, pip kéo về
+#    dbt 2.0-alpha (dbt Fusion — engine Rust mới) — Fusion CHƯA hỗ trợ Postgres
+#    (chỉ snowflake/bigquery/databricks/redshift) và sẽ báo lỗi dbt1005 khi `dbt run`.
+# Đã kiểm chứng: dbt-core 1.9.4 + dbt-postgres 1.9.0 chạy run+test OK trên warehouse dwh.
+dbt-core==1.9.4
+dbt-postgres==1.9.0

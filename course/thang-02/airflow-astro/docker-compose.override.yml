@@ -1,0 +1,24 @@
+# Gắn các container Airflow của Astro vào network `de_shared` (do stack Spark/MinIO/Postgres tạo),
+# để chúng phân giải được tên `spark-master`, `minio`, `postgres`.
+#
+# ĐIỀU KIỆN: stack ở thang-02/docker phải `docker compose up -d` TRƯỚC (nó tạo network de_shared),
+# rồi mới `astro dev start`.
+#
+# Lưu ý tên service của Astro Runtime 3.x: scheduler / dag-processor / api-server / triggerer
+# (KHÔNG còn `webserver`/`worker` như Airflow 2 + LocalExecutor). Với LocalExecutor, task (và Spark
+# driver ở client mode) chạy TRONG `scheduler` → bắt buộc gắn `scheduler` vào de_shared.
+networks:
+  de_shared:
+    external: true
+
+services:
+  scheduler:
+    networks:
+      - airflow        # network mặc định của Astro (giữ nguyên)
+      - de_shared      # thêm: để chạm spark-master/minio/postgres
+  triggerer:
+    networks: [airflow, de_shared]
+  dag-processor:
+    networks: [airflow, de_shared]
+  api-server:
+    networks: [airflow, de_shared]

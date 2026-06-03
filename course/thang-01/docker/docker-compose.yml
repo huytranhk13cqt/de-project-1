@@ -1,0 +1,84 @@
+# Môi trường Data Engineering local cho Tháng 1
+# Khởi động:  docker compose up -d
+# Dừng:       docker compose down
+# Xóa sạch:   docker compose down -v   (xóa cả dữ liệu trong volume)
+#
+# Dịch vụ:
+#   postgres  : Cơ sở dữ liệu quan hệ — đóng vai trò "Data Warehouse" của khóa học (cổng 5432)
+#   pgadmin   : Giao diện web quản trị Postgres, thân thiện cho người mới (cổng 5050)
+#   minio     : Lưu trữ đối tượng tương thích S3 — đóng vai trò "Data Lake" (cổng 9000 API, 9001 console)
+#   minio-init: Container chạy 1 lần để tạo sẵn các bucket (raw / processed / curated)
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: de_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-deuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-depass}
+      POSTGRES_DB: ${POSTGRES_DB:-dwh}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Mọi file .sql đặt trong ./initdb sẽ tự chạy LẦN ĐẦU khi tạo DB:
+      - ./initdb:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-deuser} -d ${POSTGRES_DB:-dwh}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: de_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  minio:
+    image: minio/minio:latest
+    container_name: de_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-minioadmin}
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Web console
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Tạo sẵn 3 bucket theo mô hình medallion (sẽ dùng nhiều ở Tháng 2–3)
+  minio-init:
+    image: minio/mc:latest
+    container_name: de_minio_init
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      mc alias set local http://minio:9000 ${MINIO_USER:-minioadmin} ${MINIO_PASSWORD:-minioadmin};
+      mc mb -p local/raw local/processed local/curated;
+      echo '✅ Đã tạo các bucket: raw, processed, curated';
+      exit 0;
+      "
+
+volumes:
+  postgres_data:
+  minio_data:

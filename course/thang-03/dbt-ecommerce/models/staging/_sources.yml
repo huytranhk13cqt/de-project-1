@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw                # các bảng thô nạp vào schema raw của warehouse dwh
+    description: "Dữ liệu thô e-commerce (nạp từ pipeline ingest)"
+    tables:
+      - name: orders
+      - name: order_items
+      - name: products
+      - name: customers
