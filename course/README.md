@@ -41,6 +41,7 @@
 > - Tháng 1 (Nền tảng — Linux/Git/Python/SQL/Modeling): xem mục 3 bên dưới.
 > - Tháng 2 (Spark → ETL → Airflow): xem **`thang-02/README.md`** — cụm Spark + MinIO + Postgres + Astro/Airflow.
 > - Tháng 3 (Iceberg Lakehouse → Streaming Kafka/Flink → Azure Databricks → dbt/Governance → Capstone): xem **`thang-03/README.md`**.
+> - **Mở rộng — Tháng 4–6 (Sẵn sàng đi làm / Get-hired):** Flagship project kit + Interview prep kit (SQL drills đã verify, system design, modeling/SCD, behavioral STAR). Nhắm SME Tây Úc, artifact tiếng Anh. Xem **`thang-04-06-san-sang-di-lam/README.md`**. (Dựa trên báo cáo `../research/2026-06-04_lo-trinh-3-thang-tiep-theo-junior-de_research.md`.)
 > - 3 dự án portfolio: Dự án 1 (mini-warehouse), Dự án 2 (Spark+Airflow), Capstone (end-to-end).
 > - Hạ tầng local của cả 3 tháng đã được **kiểm chứng chạy thật** (trừ phần cloud Azure ở Tuần 11 — cloud có phí, không chạy tại máy biên soạn).
 
